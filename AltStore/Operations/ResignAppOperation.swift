@@ -232,6 +232,9 @@ private extension ResignAppOperation
                         }
                         #endif
                         
+                        // PlugIns can also hold resource bundles, which are signed as part of the app and have no provisioning profile.
+                        guard fileURL.pathExtension.lowercased() == "appex" else { continue }
+                        
                         guard let appExtension = Bundle(url: fileURL) else { throw ALTError(.missingAppBundle) }
                         try prepare(appExtension)
                     }

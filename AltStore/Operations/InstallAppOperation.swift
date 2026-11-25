@@ -88,6 +88,7 @@ class InstallAppOperation: ResultOperation<InstalledApp>, @unchecked Sendable
             {
                 for case let fileURL as URL in enumerator
                 {
+                    guard fileURL.pathExtension.lowercased() == "appex" else { continue }
                     guard let appExtensionBundle = Bundle(url: fileURL) else { continue }
                     guard let appExtension = ALTApplication(fileURL: appExtensionBundle.bundleURL) else { continue }
                     
